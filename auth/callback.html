@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>VENEX — Verificando...</title>
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#06080F">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap');
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: #06080F; color: #F0F6FF;
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 24px; max-width: 430px; margin: 0 auto;
+      -webkit-font-smoothing: antialiased;
+    }
+    .logo-wordmark {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: 22px; letter-spacing: -0.5px; color: #F0F6FF;
+    }
+    .logo-wordmark em { font-style: normal; color: #00e5a0; }
+    .state-icon { margin: 24px 0 16px; font-size: 64px; line-height: 1; }
+    .state-icon svg { display: block; }
+    h1 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 8px; text-align: center; }
+    p  { color: #64748B; font-size: 14px; text-align: center; line-height: 1.5; max-width: 280px; }
+    .btn-primary {
+      margin-top: 28px; width: 100%; height: 52px;
+      background: #00e5a0; color: #000; font-family: 'DM Sans', sans-serif;
+      font-weight: 700; font-size: 14px; letter-spacing: 0.5px;
+      border: none; border-radius: 12px; cursor: pointer;
+    }
+    .btn-secondary {
+      margin-top: 12px; width: 100%; height: 52px;
+      background: transparent; color: #64748B;
+      font-family: 'DM Sans', sans-serif; font-size: 14px;
+      border: 1px solid rgba(255,255,255,.1); border-radius: 12px; cursor: pointer;
+    }
+    .spinner {
+      width: 48px; height: 48px; margin: 24px auto;
+      border: 3px solid rgba(255,255,255,.08); border-top-color: #00e5a0;
+      border-radius: 50%; animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes checkDraw {
+      from { stroke-dashoffset: 100; }
+      to   { stroke-dashoffset: 0; }
+    }
+    .check-circle { animation: checkDraw .4s ease .1s both; stroke-dasharray: 100; }
+    #state { display:flex; flex-direction:column; align-items:center; width:100%; }
+  </style>
+</head>
+<body>
+  <div class="logo-wordmark">VEN<em>EX</em></div>
+  <div id="state">
+    <div class="spinner"></div>
+    <p>Verificando tu sesión...</p>
+  </div>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+
+    const SUPABASE_URL     = 'https://yhbkwhdaorposeorduqm.supabase.co'
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InloYmt3aGRhb3Jwb3Nlb3JkdXFtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM5NDY5MTQsImV4cCI6MjA4OTUyMjkxNH0.-WAwpwQ0iCKfHwcgq5JXUrjBlVRMiROUxPWNXc148pk'
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+
+    const stateEl = document.getElementById('state')
+
+    function showSuccess() {
+      stateEl.innerHTML = `
+        <div class="state-icon">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="30" stroke="#00e5a0" stroke-width="2.5" opacity=".3"/>
+            <polyline points="18,33 27,42 46,22" stroke="#00e5a0" stroke-width="3"
+              stroke-linecap="round" stroke-linejoin="round"
+              stroke-dasharray="100" class="check-circle"/>
+          </svg>
+        </div>
+        <h1>¡Cuenta verificada!</h1>
+        <p>Ya puedes acceder a VENEX</p>
+        <button class="btn-primary" onclick="window.location.href='/app.html'">Entrar</button>
+      `
+    }
+
+    function showExpired(email) {
+      stateEl.innerHTML = `
+        <div class="state-icon">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="30" stroke="#FF6B35" stroke-width="2.5" opacity=".3"/>
+            <path d="M32 18v18" stroke="#FF6B35" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="32" cy="44" r="2" fill="#FF6B35"/>
+          </svg>
+        </div>
+        <h1>El enlace expiró</h1>
+        <p>Los enlaces de verificación expiran en 24h. Solicita uno nuevo.</p>
+        <button class="btn-primary" id="btn-resend">Enviar nuevo enlace</button>
+        <button class="btn-secondary" onclick="window.location.href='/'">Volver al inicio</button>
+      `
+      document.getElementById('btn-resend')?.addEventListener('click', async () => {
+        if (!email) return
+        const { error } = await supabase.auth.resend({ type: 'signup', email })
+        if (!error) {
+          stateEl.querySelector('p').textContent = `Enviamos un nuevo enlace a ${email}`
+          document.getElementById('btn-resend').disabled = true
+          document.getElementById('btn-resend').textContent = 'Enviado ✓'
+        }
+      })
+    }
+
+    function showError(msg) {
+      stateEl.innerHTML = `
+        <div class="state-icon" style="color:#FF6B35">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="30" stroke="#FF6B35" stroke-width="2.5" opacity=".3"/>
+            <path d="M22 22l20 20M42 22L22 42" stroke="#FF6B35" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h1 style="color:#FF6B35">Error de verificación</h1>
+        <p>${msg}</p>
+        <button class="btn-secondary" onclick="window.location.href='/'">Volver al inicio</button>
+      `
+    }
+
+    async function handleCallback() {
+      // Supabase puts the tokens in the URL hash or query params
+      const hash   = window.location.hash
+      const params = new URLSearchParams(hash.startsWith('#') ? hash.slice(1) : window.location.search)
+
+      const errorParam = params.get('error') || new URLSearchParams(window.location.search).get('error')
+      const errorDesc  = params.get('error_description') || new URLSearchParams(window.location.search).get('error_description')
+
+      if (errorParam) {
+        if (errorParam === 'access_denied' || errorDesc?.includes('expired')) {
+          // Try to get the email from the URL if possible
+          showExpired(null)
+        } else {
+          showError(errorDesc || errorParam)
+        }
+        return
+      }
+
+      // Wait for Supabase to process the session from the URL
+      const { data: { session }, error } = await supabase.auth.getSession()
+
+      if (session) {
+        showSuccess()
+        setTimeout(() => { window.location.href = '/app.html' }, 1800)
+        return
+      }
+
+      // Try exchanging code if present
+      const code = new URLSearchParams(window.location.search).get('code')
+      if (code) {
+        const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code)
+        if (!exchangeError) {
+          showSuccess()
+          setTimeout(() => { window.location.href = '/app.html' }, 1800)
+          return
+        }
+        showExpired(null)
+        return
+      }
+
+      if (error) {
+        showError(error.message)
+        return
+      }
+
+      // No session, no code — redirect to home
+      window.location.href = '/'
+    }
+
+    handleCallback()
+  </script>
+</body>
+</html>

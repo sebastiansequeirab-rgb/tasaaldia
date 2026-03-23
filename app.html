@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>VENEX</title>
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="VENEX">
+  <meta name="theme-color" content="#06080F">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="app-body">
+
+  <!-- ─── Topbar ──────────────────────────────────── -->
+  <header class="app-topbar" id="app-topbar">
+    <div class="topbar-logo">
+      <span class="logo-wordmark">VEN<em>EX</em></span>
+      <svg class="logo-arrow" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M7 17L17 7M17 7H7M17 7v10"/>
+      </svg>
+    </div>
+    <div class="topbar-actions">
+      <button class="th-btn" id="btn-theme" aria-label="Cambiar tema">
+        <svg class="th-icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="th-icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ─── TAB TASAS ────────────────────────────────── -->
+  <div class="tab-content active" id="tab-tasas">
+    <div class="page-header">
+      <h1>Mercado</h1>
+      <div class="realtime-row">
+        <div class="realtime-dot"></div>
+        Datos en tiempo real
+      </div>
+    </div>
+
+    <div class="tasas-list" id="tasas-container">
+      <div class="tasa-row"><div class="skeleton" style="height:22px;width:55%;border-radius:6px"></div></div>
+      <div class="tasa-row"><div class="skeleton" style="height:22px;width:55%;border-radius:6px"></div></div>
+      <div class="tasa-row"><div class="skeleton" style="height:22px;width:55%;border-radius:6px"></div></div>
+      <div class="tasa-row tasa-row--last"><div class="skeleton" style="height:22px;width:55%;border-radius:6px"></div></div>
+    </div>
+
+    <!-- Collapsible AI analysis -->
+    <div class="analisis-collapse" id="analisis-section" style="display:none">
+      <button class="analisis-trigger" id="analisis-trigger">
+        <span class="analisis-trigger-left">
+          <span class="analisis-icon">✦</span>
+          <span class="analisis-title">Análisis IA</span>
+        </span>
+        <svg class="analisis-chevron open" id="analisis-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+      <div class="analisis-body open" id="analisis-body">
+        <div class="analisis-stats" id="analisis-stats" style="display:none">
+          <div class="analisis-stat-cell">
+            <div class="analisis-stat-label">USDT SELL vs BCV</div>
+            <div class="analisis-stat-val" id="stat-vs-usd">—</div>
+          </div>
+          <div class="analisis-stat-cell">
+            <div class="analisis-stat-label">USDT SELL vs EUR</div>
+            <div class="analisis-stat-val" id="stat-vs-eur">—</div>
+          </div>
+        </div>
+        <div class="analisis-separator" id="analisis-separator" style="display:none"></div>
+        <p class="analisis-text" id="analisis-text"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── TAB GRÁFICOS ─────────────────────────────── -->
+  <div class="tab-content" id="tab-graficos">
+    <div class="page-header">
+      <h1>Evolución</h1>
+      <p>Histórico de tasas</p>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <div class="period-tabs" id="period-tabs">
+          <button class="period-tab" data-period="1">24H</button>
+          <button class="period-tab active" data-period="7">7D</button>
+          <button class="period-tab" data-period="30">30D</button>
+        </div>
+      </div>
+
+      <div class="chart-stats-row">
+        <div class="chart-mini-stat">
+          <div class="chart-mini-label">Apertura</div>
+          <div class="chart-mini-val" id="stat-apertura">—</div>
+        </div>
+        <div class="chart-mini-stat">
+          <div class="chart-mini-label">Máximo</div>
+          <div class="chart-mini-val" id="stat-max">—</div>
+        </div>
+        <div class="chart-mini-stat">
+          <div class="chart-mini-label">Mínimo</div>
+          <div class="chart-mini-val" id="stat-min">—</div>
+        </div>
+        <div class="chart-mini-stat">
+          <div class="chart-mini-label">VS BCV</div>
+          <div class="chart-mini-val" id="stat-dif">—</div>
+        </div>
+      </div>
+
+      <!-- Tooltip compacto externo -->
+      <div id="chart-tooltip-bar" style="display:none"></div>
+
+      <div class="chart-main-wrapper">
+        <canvas id="chart-main"></canvas>
+      </div>
+
+      <div class="chart-legend" id="leyenda-main"></div>
+    </div>
+  </div>
+
+  <!-- ─── TAB CALCULADORA ──────────────────────────── -->
+  <div class="tab-content" id="tab-calculadora">
+    <div class="page-header">
+      <h1>Calculadora</h1>
+      <div class="realtime-row">
+        <div class="realtime-dot"></div>
+        Datos en tiempo real
+      </div>
+    </div>
+
+    <div class="calc-container">
+
+      <!-- 4 pills selector -->
+      <div class="calc-pills-row">
+        <button class="calc-pill" data-par="USDT_COMPRA">₮ BUY</button>
+        <button class="calc-pill" data-par="USDT_VENTA">₮ SELL</button>
+        <button class="calc-pill" data-par="EUR">€ BCV</button>
+        <button class="calc-pill" data-par="USD">$ BCV</button>
+      </div>
+
+      <!-- Campo FROM (divisa seleccionada) -->
+      <div class="swap-field" id="calc-field-top">
+        <div class="swap-field-label" id="calc-top-label">₮ USDT BUY</div>
+        <div class="swap-input-row">
+          <input
+            type="text"
+            inputmode="decimal"
+            class="swap-input-real"
+            id="calc-input"
+            placeholder="0"
+            autocomplete="off"
+          >
+          <span class="swap-field-currency" id="calc-top-currency">USDT</span>
+        </div>
+      </div>
+
+      <!-- Flip -->
+      <button class="swap-flip-btn" id="calc-flip">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M7 16V4m0 0L3 8m4-4l4 4"/>
+          <path d="M17 8v12m0 0l4-4m-4 4l-4-4"/>
+        </svg>
+      </button>
+
+      <!-- Campo TO (bolívares) -->
+      <div class="swap-field swap-field-result" id="calc-field-bottom">
+        <div class="swap-field-label" id="calc-bottom-label">Bs BOLÍVARES</div>
+        <div class="swap-input-row">
+          <input
+            type="text"
+            inputmode="decimal"
+            class="swap-result-display"
+            id="calc-output"
+            placeholder="0"
+            autocomplete="off"
+          >
+          <span class="swap-field-currency" id="calc-bottom-currency">VES</span>
+        </div>
+      </div>
+
+      <!-- Pill tasa activa -->
+      <div style="margin-top:12px;text-align:center">
+        <span id="calc-rate-pill" style="display:none;padding:6px 14px;border-radius:24px;border:1px solid;font-size:13px;font-weight:500"></span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── TAB AI ─────────────────────────────────── -->
+  <div class="tab-content" id="tab-ai">
+
+    <!-- PRO GATE (usuarios free) -->
+    <div id="ai-pro-gate" class="ai-gate" style="display:none">
+      <svg width="72" height="72" viewBox="0 0 28 28" fill="none" style="color:#00e5a0;margin-bottom:20px">
+        <circle cx="14" cy="14" r="5.5" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="14" cy="14" r="1.8" fill="currentColor"/>
+        <line x1="14" y1="3" x2="14" y2="7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="14" y1="20.5" x2="14" y2="25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="3" y1="14" x2="7.5" y2="14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="20.5" y1="14" x2="25" y2="14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="5.8" y1="5.8" x2="9.1" y2="9.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="18.9" y1="18.9" x2="22.2" y2="22.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="22.2" y1="5.8" x2="18.9" y2="9.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="9.1" y1="18.9" x2="5.8" y2="22.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M16.5 9.5 L18.5 9.5 L18.5 11.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18.5 9.5 L16 12" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+      </svg>
+      <h2 class="ai-gate-title">VENEX AI</h2>
+      <p class="ai-gate-sub">Asistente financiero inteligente</p>
+      <div class="ai-gate-divider"></div>
+      <ul class="ai-gate-benefits">
+        <li><span class="ai-gate-star">✦</span>Consultas ilimitadas al asistente</li>
+        <li><span class="ai-gate-star">✦</span>Análisis personalizado de tasas</li>
+        <li><span class="ai-gate-star">✦</span>Respuestas en tiempo real</li>
+      </ul>
+      <button class="btn-accent ai-promo-btn" style="width:100%;margin-top:24px">Ver planes Pro</button>
+      <p class="ai-gate-footer">
+        ¿Ya tienes Pro? <span class="ai-promo-btn" style="color:#00e5a0;cursor:pointer">Actualizar mi cuenta</span>
+      </p>
+    </div>
+
+    <!-- CHAT (usuarios pro) -->
+    <div id="ai-chat" style="display:none;flex-direction:column;height:100%">
+      <!-- Header -->
+      <div class="ai-chat-header">
+        <div class="ai-chat-header-left">
+          <svg width="20" height="20" viewBox="0 0 28 28" fill="none" style="color:#00e5a0">
+            <circle cx="14" cy="14" r="5.5" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="14" cy="14" r="1.8" fill="currentColor"/>
+            <line x1="14" y1="3" x2="14" y2="7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="14" y1="20.5" x2="14" y2="25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="3" y1="14" x2="7.5" y2="14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="20.5" y1="14" x2="25" y2="14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span class="ai-chat-title">VENEX AI</span>
+        </div>
+        <button class="ai-new-conv-btn" id="ai-new-conv" title="Nueva conversación">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.29"/>
+          </svg>
+          Nueva conv.
+        </button>
+      </div>
+
+      <!-- Mensajes -->
+      <div class="ai-messages" id="ai-messages"></div>
+
+      <!-- Input bar -->
+      <div class="ai-input-bar">
+        <textarea
+          id="ai-input"
+          class="ai-textarea"
+          placeholder="Pregunta algo..."
+          rows="1"
+          maxlength="1000"
+        ></textarea>
+        <button class="ai-send-btn" id="ai-send-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4a4a5a" stroke-width="2.5">
+            <line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ─── TAB PERFIL ────────────────────────────────── -->
+  <div class="tab-content" id="tab-perfil">
+    <div class="page-header" style="padding-bottom:0"><h1>Perfil</h1></div>
+
+    <div class="perfil-container">
+      <div class="perfil-header">
+        <div class="avatar-wrapper" id="avatar-wrapper">
+          <div class="avatar-circle" id="avatar-circle">
+            <span class="avatar-initials" id="avatar-initials">—</span>
+          </div>
+          <div class="avatar-camera">
+            <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+          </div>
+          <input type="file" accept="image/*" id="avatar-file-input" style="display:none">
+        </div>
+
+        <div class="perfil-nombre-wrapper">
+          <span class="perfil-name" id="perfil-nombre" title="Haz clic para editar">Cargando...</span>
+          <svg class="edit-pencil" id="btn-edit-nombre" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+        </div>
+
+        <div class="perfil-plan-badge badge-free" id="perfil-plan">PLAN FREE</div>
+      </div>
+
+      <!-- CUENTA -->
+      <div class="perfil-section">
+        <div class="perfil-section-title">Cuenta</div>
+        <div class="perfil-group">
+          <div class="perfil-row">
+            <div class="perfil-row-icon">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <div class="perfil-row-text">Información Personal</div>
+            <div class="perfil-row-chevron">›</div>
+          </div>
+          <div class="perfil-row">
+            <div class="perfil-row-icon ic-purple">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+              </svg>
+            </div>
+            <div class="perfil-row-text">Métodos de Pago</div>
+            <div class="perfil-row-chevron">›</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEGURIDAD -->
+      <div class="perfil-section">
+        <div class="perfil-section-title">Seguridad</div>
+        <div class="perfil-group">
+          <div class="perfil-row">
+            <div class="perfil-row-icon ic-orange">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </div>
+            <div class="perfil-row-text">Contraseña y Seguridad</div>
+            <div class="perfil-row-chevron">›</div>
+          </div>
+          <div class="perfil-row">
+            <div class="perfil-row-icon ic-blue">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <div class="perfil-row-text">Autenticación Biométrica</div>
+            <div class="toggle-switch" id="toggle-bio"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PREFERENCIAS -->
+      <div class="perfil-section">
+        <div class="perfil-section-title">Preferencias</div>
+        <div class="perfil-group">
+          <div class="perfil-row">
+            <div class="perfil-row-icon">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+            </div>
+            <div class="perfil-row-text">Notificaciones</div>
+            <div class="perfil-row-chevron">›</div>
+          </div>
+          <div class="perfil-row">
+            <div class="perfil-row-icon ic-purple">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </div>
+            <div class="perfil-row-text">Idioma</div>
+            <div class="perfil-row-meta">ESPAÑOL</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOPORTE -->
+      <div class="perfil-section">
+        <div class="perfil-section-title">Soporte</div>
+        <div class="perfil-group">
+          <div class="perfil-row">
+            <div class="perfil-row-icon ic-blue">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <div class="perfil-row-text">Centro de Ayuda</div>
+            <div class="perfil-row-chevron">›</div>
+          </div>
+          <div class="perfil-row">
+            <div class="perfil-row-icon ic-orange">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+            </div>
+            <div class="perfil-row-text">Términos y Privacidad</div>
+            <div class="perfil-row-chevron">›</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="perfil-section">
+        <div class="perfil-group">
+          <div class="perfil-row" style="cursor:default">
+            <div class="perfil-row-icon">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div>
+              <div class="perfil-row-text">Correo electrónico</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px" id="perfil-email">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cerrar sesión -->
+      <div class="perfil-signout">
+        <button class="btn-signout" id="btn-signout">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          Cerrar Sesión
+        </button>
+      </div>
+
+      <div id="error-perfil"></div>
+    </div>
+  </div>
+
+  <!-- ─── Bottom Nav ─────────────────────────────────── -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="tasas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M3 3v18h18"/><path d="M18 17V9m-4 8V5m-4 12v-6"/>
+      </svg>
+      <span>Tasas</span>
+    </button>
+    <button class="nav-item" data-tab="graficos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+      </svg>
+      <span>Gráficos</span>
+    </button>
+    <button class="nav-item" data-tab="calculadora">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="4" y="2" width="16" height="20" rx="2"/>
+        <line x1="8" y1="6" x2="16" y2="6"/>
+        <line x1="8" y1="10" x2="8.01" y2="10" stroke-width="3" stroke-linecap="round"/>
+        <line x1="12" y1="10" x2="12.01" y2="10" stroke-width="3" stroke-linecap="round"/>
+        <line x1="16" y1="10" x2="16.01" y2="10" stroke-width="3" stroke-linecap="round"/>
+        <line x1="8" y1="14" x2="8.01" y2="14" stroke-width="3" stroke-linecap="round"/>
+        <line x1="12" y1="14" x2="12.01" y2="14" stroke-width="3" stroke-linecap="round"/>
+        <line x1="16" y1="14" x2="16.01" y2="14" stroke-width="3" stroke-linecap="round"/>
+        <line x1="8" y1="18" x2="16" y2="18"/>
+      </svg>
+      <span>Calc</span>
+    </button>
+    <button class="nav-item" data-tab="ai">
+      <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+        <circle cx="14" cy="14" r="5.5" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="14" cy="14" r="1.8" fill="currentColor"/>
+        <line x1="14" y1="3" x2="14" y2="7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="14" y1="20.5" x2="14" y2="25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="3" y1="14" x2="7.5" y2="14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="20.5" y1="14" x2="25" y2="14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="5.8" y1="5.8" x2="9.1" y2="9.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="18.9" y1="18.9" x2="22.2" y2="22.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="22.2" y1="5.8" x2="18.9" y2="9.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="9.1" y1="18.9" x2="5.8" y2="22.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M16.5 9.5 L18.5 9.5 L18.5 11.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18.5 9.5 L16 12" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+      </svg>
+      <span>AI</span>
+    </button>
+    <button class="nav-item" data-tab="perfil">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+      <span>Perfil</span>
+    </button>
+  </nav>
+
+  <script type="module">
+    import { guardaRutaApp, logout, getUsuario, getPerfil, uploadAvatar } from './js/auth.js'
+    import { fetchTasas, fetchAnalisis, renderTasas, renderAnalisis } from './js/tasas.js'
+    import { initGraficos, renderLeyenda } from './js/graficos.js'
+    import { initCalculadora, actualizarTasas } from './js/calculadora.js'
+    import { initAI } from './js/ai.js'
+    import { supabase } from './js/supabase.js'
+
+    const session = await guardaRutaApp()
+    if (!session) throw new Error('Sin sesión')
+
+    // ── Tema persistente ─────────────────────────────
+    const savedTheme = localStorage.getItem('venex-theme')
+    if (savedTheme === 'light') document.body.classList.add('light')
+
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      document.body.classList.toggle('light')
+      localStorage.setItem('venex-theme', document.body.classList.contains('light') ? 'light' : 'dark')
+    })
+
+    // ── Navegación ──────────────────────────────────
+    const navItems = document.querySelectorAll('.nav-item')
+    const tabs     = document.querySelectorAll('.tab-content')
+    let graficosIniciados = false
+    let aiIniciado = false
+    let currentUser = null
+    let currentPerfil = null
+
+    navItems.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab
+        navItems.forEach(n => n.classList.remove('active'))
+        tabs.forEach(t => t.classList.remove('active'))
+        btn.classList.add('active')
+        document.getElementById(`tab-${tab}`).classList.add('active')
+
+        if (tab === 'graficos' && !graficosIniciados) {
+          graficosIniciados = true
+          initGraficos()
+          renderLeyenda('leyenda-main')
+        }
+
+        if (tab === 'ai' && !aiIniciado && currentUser) {
+          aiIniciado = true
+          const plan  = currentPerfil?.plan || 'free'
+          const isPro = plan === 'premium' || plan === 'pro'
+          initAI(currentUser, isPro)
+        }
+      })
+    })
+
+    // ── Scroll topbar ──────────────────────────────
+    window.addEventListener('scroll', () => {
+      document.getElementById('app-topbar').classList.toggle('scrolled', window.scrollY > 10)
+    })
+
+    // ── Toggle biométrico ──────────────────────────
+    document.getElementById('toggle-bio')?.addEventListener('click', (e) => {
+      e.currentTarget.classList.toggle('on')
+    })
+
+    // ── Analisis collapsible ──────────────────────
+    document.getElementById('analisis-trigger')?.addEventListener('click', () => {
+      const body    = document.getElementById('analisis-body')
+      const chevron = document.getElementById('analisis-chevron')
+      body.classList.toggle('open')
+      chevron.classList.toggle('open')
+    })
+
+    // ── Stats Análisis IA ──────────────────────────
+    function renderAnalisisStats(tasas) {
+      const usdtVenta = Number(tasas['USDT_VENTA']?.tasa || 0)
+      const usd       = Number(tasas['USD']?.tasa  || 0)
+      const eur       = Number(tasas['EUR']?.tasa  || 0)
+
+      const statsEl = document.getElementById('analisis-stats')
+      const sepEl   = document.getElementById('analisis-separator')
+      if (!statsEl || !usdtVenta) return
+
+      const pctUSD = usd > 0 ? (usdtVenta - usd) / usd * 100 : null
+      const pctEUR = eur > 0 ? (usdtVenta - eur) / eur * 100 : null
+
+      const fmtPct = (p) => {
+        if (p === null) return '—'
+        const sign = p >= 0 ? '+' : ''
+        return `${sign}${p.toFixed(2)}%`
+      }
+      const arrow = (p) => p === null ? '' : p >= 0 ? ' ▲' : ' ▼'
+
+      const usdEl = document.getElementById('stat-vs-usd')
+      const eurEl = document.getElementById('stat-vs-eur')
+      if (usdEl) {
+        usdEl.textContent = fmtPct(pctUSD) + arrow(pctUSD)
+        usdEl.classList.toggle('negative', pctUSD !== null && pctUSD < 0)
+      }
+      if (eurEl) {
+        eurEl.textContent = fmtPct(pctEUR) + arrow(pctEUR)
+        eurEl.classList.toggle('negative', pctEUR !== null && pctEUR < 0)
+      }
+
+      statsEl.style.display = 'flex'
+      if (sepEl) sepEl.style.display = 'block'
+    }
+
+    // ── Cargar tasas ───────────────────────────────
+    let tasasData = {}
+    async function cargarTasas() {
+      const contenedor = document.getElementById('tasas-container')
+      try {
+        tasasData = await fetchTasas()
+        renderTasas(tasasData, contenedor)
+        initCalculadora(tasasData)
+        renderAnalisisStats(tasasData)
+        const analisis = await fetchAnalisis()
+        renderAnalisis(analisis, document.getElementById('analisis-section'))
+      } catch (err) {
+        contenedor.innerHTML = `<div class="error-msg" style="margin:16px">Error cargando tasas: ${err.message}</div>`
+      }
+    }
+    await cargarTasas()
+
+    setInterval(async () => {
+      try {
+        tasasData = await fetchTasas()
+        renderTasas(tasasData, document.getElementById('tasas-container'))
+        actualizarTasas(tasasData)
+      } catch (_) {}
+    }, 60000)
+
+    // ── Perfil ─────────────────────────────────────
+    let currentUserId = null
+
+    async function cargarPerfil() {
+      try {
+        currentUser = await getUsuario()
+        if (!currentUser) return
+        currentUserId = currentUser.id
+
+        const nombre = currentUser.user_metadata?.nombre || currentUser.email?.split('@')[0] || 'Usuario'
+        const email  = currentUser.email || ''
+
+        document.getElementById('perfil-nombre').textContent   = nombre
+        document.getElementById('perfil-email').textContent    = email
+        document.getElementById('avatar-initials').textContent = nombre.charAt(0).toUpperCase()
+
+        currentPerfil = await getPerfil(currentUser.id)
+        const planEl  = document.getElementById('perfil-plan')
+        const plan    = currentPerfil?.plan || 'free'
+        const isPro   = plan === 'premium' || plan === 'pro'
+
+        if (isPro) {
+          planEl.textContent = 'PREMIUM MEMBER'
+          planEl.className   = 'perfil-plan-badge badge-premium'
+        } else {
+          planEl.textContent = 'PLAN FREE'
+          planEl.className   = 'perfil-plan-badge badge-free'
+        }
+
+        if (currentPerfil?.avatar_url) setAvatarImg(currentPerfil.avatar_url)
+      } catch (err) {
+        document.getElementById('error-perfil').innerHTML =
+          `<div class="error-msg">Error cargando perfil: ${err.message}</div>`
+      }
+    }
+
+    function setAvatarImg(url) {
+      const circle = document.getElementById('avatar-circle')
+      if (circle) circle.innerHTML = `<img src="${url}" alt="avatar">`
+    }
+
+    // ── Editar nombre ──────────────────────────────
+    function activarEdicionNombre() {
+      const nombreEl = document.getElementById('perfil-nombre')
+      const actual   = nombreEl.textContent.trim()
+      const wrapper  = nombreEl.parentElement
+
+      const input = document.createElement('input')
+      input.type  = 'text'
+      input.value = actual
+      input.className = 'perfil-name-edit'
+      wrapper.replaceChild(input, nombreEl)
+      input.focus()
+      input.select()
+
+      async function guardar() {
+        const nuevoNombre = input.value.trim() || actual
+        const span = document.createElement('span')
+        span.id        = 'perfil-nombre'
+        span.className = 'perfil-name'
+        span.title     = 'Haz clic para editar'
+        span.textContent = nuevoNombre
+        wrapper.replaceChild(span, input)
+        span.addEventListener('click', activarEdicionNombre)
+
+        if (currentUserId && nuevoNombre !== actual) {
+          try {
+            await supabase.from('profiles').update({ nombre: nuevoNombre }).eq('id', currentUserId)
+          } catch (_) {}
+        }
+      }
+
+      input.addEventListener('blur', guardar)
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') input.blur()
+        if (e.key === 'Escape') { input.value = actual; input.blur() }
+      })
+    }
+
+    document.getElementById('perfil-nombre')?.addEventListener('click', activarEdicionNombre)
+    document.getElementById('btn-edit-nombre')?.addEventListener('click', activarEdicionNombre)
+
+    // ── Avatar upload ──────────────────────────────
+    document.getElementById('avatar-wrapper')?.addEventListener('click', () => {
+      document.getElementById('avatar-file-input')?.click()
+    })
+    document.getElementById('avatar-file-input')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0]
+      if (!file || !currentUserId) return
+      const reader = new FileReader()
+      reader.onload = (ev) => setAvatarImg(ev.target.result)
+      reader.readAsDataURL(file)
+      try {
+        const url = await uploadAvatar(currentUserId, file)
+        setAvatarImg(url)
+      } catch (err) {
+        document.getElementById('error-perfil').innerHTML =
+          `<div class="error-msg">Error subiendo foto: ${err.message}</div>`
+      }
+    })
+
+    await cargarPerfil()
+
+    // ── Cerrar sesión ──────────────────────────────
+    document.getElementById('btn-signout').addEventListener('click', async () => {
+      try {
+        await logout()
+        window.location.href = '/index.html'
+      } catch (err) {
+        document.getElementById('error-perfil').innerHTML =
+          `<div class="error-msg">Error al cerrar sesión: ${err.message}</div>`
+      }
+    })
+  </script>
+</body>
+</html>

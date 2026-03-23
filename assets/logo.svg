@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" fill="none">
+  <text x="0" y="30" font-family="Inter, sans-serif" font-weight="800" font-size="28" fill="#ffffff" letter-spacing="-1">VEN</text>
+  <text x="57" y="30" font-family="Inter, sans-serif" font-weight="800" font-size="28" fill="#00ffb3" letter-spacing="-1">EX</text>
+  <path d="M106 8 L114 16 L106 24" stroke="#00ffb3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

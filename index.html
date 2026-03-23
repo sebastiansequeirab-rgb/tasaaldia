@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>VENEX — Control Financiero</title>
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="VENEX">
+  <meta name="theme-color" content="#06080F">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    body { display: flex; flex-direction: column; min-height: 100vh; }
+  </style>
+</head>
+<body class="index-body">
+
+  <!-- Topbar -->
+  <header class="index-topbar">
+    <div class="logo-flex">
+      <span class="logo-wordmark">VEN<em>EX</em></span>
+      <svg class="logo-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M7 17L17 7M17 7H7M17 7v10"/>
+      </svg>
+    </div>
+    <button class="th-btn" id="btn-theme" aria-label="Cambiar tema">
+      <svg class="th-icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg class="th-icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/>
+        <line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/>
+        <line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Hero -->
+  <main class="index-hero">
+    <div class="hero-logo-card">
+      <div class="hero-logo-venex">VEN<span>EX</span></div>
+      <div class="hero-arrow">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M7 17L17 7M17 7H7M17 7v10"/>
+        </svg>
+      </div>
+    </div>
+
+    <div>
+      <div class="headline-main" style="font-family:'Syne',sans-serif;font-size:44px;font-weight:800;letter-spacing:-1px;line-height:1.05;text-align:center">Control</div>
+      <div class="headline-accent" style="font-family:'Syne',sans-serif;font-size:44px;font-weight:800;letter-spacing:-1px;line-height:1.05;text-align:center">Financiero</div>
+    </div>
+
+    <p>Tasas del mercado venezolano y conversión de divisas en un solo lugar, rápido y preciso.</p>
+  </main>
+
+  <!-- Actions -->
+  <section class="index-actions">
+    <div id="auth-error" style="display:none"></div>
+    <button class="btn-primary" id="btn-open-registro">REGISTRARSE</button>
+    <button class="btn-outline" id="btn-open-login">INICIAR SESIÓN</button>
+  </section>
+
+  <!-- Footer -->
+  <footer class="index-footer">POWERED BY S.S.B AI SOLUTIONS</footer>
+
+  <!-- Modal Registro -->
+  <div class="modal-overlay" id="modal-registro">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <button class="modal-close" id="close-registro">✕</button>
+      <h2>Crear cuenta</h2>
+      <p class="modal-subtitle">Únete a VENEX y toma control de tu capital.</p>
+
+      <form id="form-registro" novalidate>
+        <div class="form-group">
+          <label>Nombre</label>
+          <input type="text" id="reg-nombre" placeholder="Tu nombre" autocomplete="name" required>
+        </div>
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <input type="email" id="reg-email" placeholder="correo@ejemplo.com" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input type="password" id="reg-password" placeholder="Mínimo 6 caracteres" autocomplete="new-password" required>
+        </div>
+        <div id="error-registro"></div>
+        <button type="submit" class="btn-accent" style="margin-top:8px" id="btn-registro">CREAR CUENTA</button>
+      </form>
+
+      <div class="modal-footer-link">
+        ¿Ya tienes cuenta? <span id="switch-to-login">Iniciar sesión</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Login -->
+  <div class="modal-overlay" id="modal-login">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <button class="modal-close" id="close-login">✕</button>
+      <h2>Bienvenido</h2>
+      <p class="modal-subtitle">Accede a tus tasas en tiempo real.</p>
+
+      <form id="form-login" novalidate>
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <input type="email" id="login-email" placeholder="correo@ejemplo.com" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input type="password" id="login-password" placeholder="Tu contraseña" autocomplete="current-password" required>
+        </div>
+        <div id="error-login"></div>
+        <button type="submit" class="btn-accent" style="margin-top:8px" id="btn-login">INICIAR SESIÓN</button>
+      </form>
+
+      <div class="modal-footer-link">
+        ¿No tienes cuenta? <span id="switch-to-registro">Registrarse</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { login, registrar, guardaRutaIndex } from './js/auth.js'
+
+    // ── Tema persistente ────────────────────────────
+    const savedTheme = localStorage.getItem('venex-theme')
+    if (savedTheme === 'light') document.body.classList.add('light')
+
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      document.body.classList.toggle('light')
+      localStorage.setItem('venex-theme', document.body.classList.contains('light') ? 'light' : 'dark')
+    })
+
+    guardaRutaIndex()
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open')
+      document.body.style.overflow = 'hidden'
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open')
+      document.body.style.overflow = ''
+    }
+    function showError(elId, msg) {
+      document.getElementById(elId).innerHTML = `<div class="error-msg">${msg}</div>`
+    }
+    function clearError(elId) { document.getElementById(elId).innerHTML = '' }
+    function setLoading(btnId, loading, text) {
+      const btn = document.getElementById(btnId)
+      btn.disabled = loading
+      btn.textContent = loading ? '...' : text
+    }
+
+    document.getElementById('btn-open-registro').addEventListener('click', () => openModal('modal-registro'))
+    document.getElementById('btn-open-login').addEventListener('click', () => openModal('modal-login'))
+    document.getElementById('close-registro').addEventListener('click', () => closeModal('modal-registro'))
+    document.getElementById('close-login').addEventListener('click', () => closeModal('modal-login'))
+    document.getElementById('modal-registro').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal('modal-registro') })
+    document.getElementById('modal-login').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal('modal-login') })
+    document.getElementById('switch-to-login').addEventListener('click', () => { closeModal('modal-registro'); setTimeout(() => openModal('modal-login'), 100) })
+    document.getElementById('switch-to-registro').addEventListener('click', () => { closeModal('modal-login'); setTimeout(() => openModal('modal-registro'), 100) })
+
+    document.getElementById('form-registro').addEventListener('submit', async (e) => {
+      e.preventDefault()
+      clearError('error-registro')
+      const nombre   = document.getElementById('reg-nombre').value.trim()
+      const email    = document.getElementById('reg-email').value.trim()
+      const password = document.getElementById('reg-password').value
+      if (!nombre || !email || !password) { showError('error-registro', 'Por favor completa todos los campos.'); return }
+      setLoading('btn-registro', true, 'CREAR CUENTA')
+      try {
+        await registrar(nombre, email, password)
+        closeModal('modal-registro')
+        const el = document.getElementById('auth-error')
+        el.style.display = 'block'
+        el.innerHTML = '<div class="error-msg" style="background:rgba(0,255,136,.08);border-color:rgba(0,255,136,.3);color:#00FF88">Cuenta creada. Revisa tu email para confirmar.</div>'
+      } catch (err) {
+        showError('error-registro', err.message || 'Error al registrarse.')
+      } finally {
+        setLoading('btn-registro', false, 'CREAR CUENTA')
+      }
+    })
+
+    document.getElementById('form-login').addEventListener('submit', async (e) => {
+      e.preventDefault()
+      clearError('error-login')
+      const email    = document.getElementById('login-email').value.trim()
+      const password = document.getElementById('login-password').value
+      if (!email || !password) { showError('error-login', 'Por favor completa todos los campos.'); return }
+      setLoading('btn-login', true, 'INICIAR SESIÓN')
+      try {
+        await login(email, password)
+        window.location.href = '/app.html'
+      } catch (err) {
+        showError('error-login', err.message || 'Credenciales incorrectas.')
+      } finally {
+        setLoading('btn-login', false, 'INICIAR SESIÓN')
+      }
+    })
+  </script>
+</body>
+</html>

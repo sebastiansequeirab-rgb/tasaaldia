@@ -1,0 +1,16 @@
+# Rutas específicas — sirven su propio HTML antes del SPA fallback
+[[redirects]]
+  from = "/auth/callback"
+  to   = "/auth/callback.html"
+  status = 200
+
+[[redirects]]
+  from = "/oauth/consent"
+  to   = "/oauth/consent.html"
+  status = 200
+
+# SPA fallback
+[[redirects]]
+  from = "/*"
+  to   = "/index.html"
+  status = 200

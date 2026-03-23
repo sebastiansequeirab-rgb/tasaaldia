@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/auth/callback", "destination": "/auth/callback.html" },
+    { "source": "/oauth/consent", "destination": "/oauth/consent.html" },
+    { "source": "/((?!.*\\.).*)", "destination": "/index.html" }
+  ]
+}
